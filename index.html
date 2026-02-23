@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        <label for="name">Enter Your Name</label>
+        <input type="text" id="name" name="name">
+
+        <label for="id">Enter Your Email Id</label>
+        <input type="email" id="id" name="id">
+
+        <button type="submit" id="button">Submit</button>
+    </form>
+</body>
+</html>
+<style>
+    body {
+        display:flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height:100vh;
+        background-color: yellow;
+    }
+    form {
+        display:flex;
+        flex-direction: column;
+        gap:10px;
+        border:1px solid #ccc;
+        padding:50px;    
+         border-radius:10px;
+         color:white;
+        background-color:black;
+    }
+    button {
+        width:100px;
+        padding:5px;
+        background-color:blue;
+        color:white;
+        border:none;
+        border-radius:5px;
+        margin:10px;
+    }
+    input{
+        padding:6px;    
+        border:1px solid #ccc;
+        border-radius:5px;
+        width:200px;
+    }
+    label{
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    button {
+        margin-left:50px;
+    }
+</style>
+<script>
+    let nameInput = document.getElementById('name');
+    let emailInput = document.getElementById('id');
+    let button = document.getElementById('button');
+
+    button.addEventListener('click', function(event) {
+        event.preventDefault(); // stop form refresh
+
+        sessionStorage.setItem('name', nameInput.value);
+        sessionStorage.setItem('id', emailInput.value);
+
+        console.log(nameInput.value);
+        console.log(emailInput.value);
+        window.location.href = 'home.html';
+    });
+</script>
